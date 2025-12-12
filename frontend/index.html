@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Network Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Network Dashboard</h1>
+
+  <form id="addDeviceForm">
+    <input type="text" id="name" placeholder="Device Name" required>
+    <input type="text" id="ip" placeholder="IP Address" required>
+    <button type="submit">Add Device</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>IP</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="deviceTable"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>

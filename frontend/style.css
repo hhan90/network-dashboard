@@ -1,0 +1,239 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #c7bfd1 0%, #9db4ca 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: white;
+    font-size: 2.8em;
+    margin-bottom: 40px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    padding-bottom: 15px;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+    width: 100%;
+    max-width: 800px;
+}
+
+#addDeviceForm {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 40px;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    gap: 15px;
+}
+
+#addDeviceForm input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#addDeviceForm input:focus {
+    outline: none;
+    border-color: #6a11cb;
+    box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+}
+
+#addDeviceForm input::placeholder {
+    color: #999;
+}
+
+#addDeviceForm button {
+    padding: 15px 30px;
+    background: linear-gradient(to right, #00b09b, #96c93d);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#addDeviceForm button:hover {
+    background: linear-gradient(to right, #009688, #8bc34a);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+}
+
+table {
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(to right, #2c3e50, #4a6491);
+}
+
+thead th {
+    color: white;
+    padding: 20px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: #f9f9f9;
+    transform: scale(1.01);
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody td {
+    padding: 18px 20px;
+    color: #444;
+    font-size: 15px;
+}
+
+tbody td:nth-child(3) {
+    font-weight: bold;
+    position: relative;
+    padding-left: 30px;
+}
+
+tbody td:nth-child(3)::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+tbody td:nth-child(3):contains("Online")::before {
+    background: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+tbody td:nth-child(3):contains("Offline")::before {
+    background: #f44336;
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.5);
+}
+
+tbody td:nth-child(3):contains("Unknown")::before {
+    background: #ff9800;
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
+}
+
+tbody td:last-child {
+    width: 150px;
+}
+
+tbody button {
+    padding: 10px 20px;
+    background: linear-gradient(to right, #8e2de2, #4a00e0);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+tbody button:hover {
+    background: linear-gradient(to right, #7b1fa2, #311b92);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(142, 45, 226, 0.3);
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+    
+    #addDeviceForm {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    #addDeviceForm input,
+    #addDeviceForm button {
+        width: 100%;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 15px;
+    }
+    
+    tbody button {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+}
+
+tbody tr {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Status colors */
+.status-online {
+    color: #4CAF50;
+}
+
+.status-offline {
+    color: #f44336;
+}
+
+.status-unknown {
+    color: #ff9800;
+}
