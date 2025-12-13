@@ -226,14 +226,14 @@ tbody tr {
 }
 
 /* Status colors */
-.status-online {
+td.online {
     color: #4CAF50;
 }
 
-.status-offline {
+td.offline {
     color: #f44336;
 }
 
-.status-unknown {
+td.unknown {
     color: #ff9800;
 }
