@@ -70,3 +70,4 @@ APP_NAME=NetworkMonitor
 - Do NOT commit your `.env` file to GitHub.
 - This project is intentionally simple for pedagogy.
 - Extensions: add authentication, pinging devices, history of status changes, charts (Chart.js).
+"# NetDashboard2026" 
